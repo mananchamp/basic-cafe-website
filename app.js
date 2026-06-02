@@ -1,66 +1,73 @@
 document.addEventListener('DOMContentLoaded', () => {
-    console.log("=================================");
-    console.log("WELCOME TO JOE'S COFFEE WEBSITE!");
-    console.log("VERSION: 1.0.4 (RELEASED 1999)");
-    console.log("MADE WITH COFFEE AND NOTEPAD!");
-    console.log("DO NOT STEAL THE CODE OR THE GIFS!");
-    console.log("=================================");
 
-    // --- 1. Visitor Hit Counter ---
-    const counterEl = document.getElementById('hit-counter');
-    if (counterEl) {
-        // Get hits from localStorage or default to 42
-        let currentHits = parseInt(localStorage.getItem('joe-coffee-hits') || '42');
-        currentHits += 1;
-        localStorage.setItem('joe-coffee-hits', currentHits.toString());
-        
-        // Pad hits with zeroes (e.g. 000043)
-        const paddedHits = currentHits.toString().padStart(6, '0');
-        counterEl.innerText = paddedHits;
+    // --- 1. Mobile Menu Toggle ---
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
 
-        // Auto-increment randomly to simulate heavy traffic
-        setInterval(() => {
-            currentHits += Math.floor(Math.random() * 3) + 1;
-            counterEl.innerText = currentHits.toString().padStart(6, '0');
-        }, 3000);
-    }
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
 
-    // --- 2. Bad Guestbook Script ---
-    const guestForm = document.getElementById('bad-guestbook-form');
-    const guestList = document.getElementById('gb-list');
-
-    if (guestForm && guestList) {
-        guestForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            
-            const name = document.getElementById('gb-name').value;
-            const msg = document.getElementById('gb-msg').value;
-            
-            // Create a retro entry
-            const newEntry = document.createElement('p');
-            newEntry.style.border = '2px dashed red';
-            newEntry.style.padding = '5px';
-            newEntry.style.backgroundColor = 'yellow';
-            newEntry.style.color = 'black';
-            newEntry.innerHTML = `<i>${name}:</i> "${msg}" <img src="https://web.archive.org/web/20091027084534im_/http://geocities.com/Tokyo/Towers/4462/new.gif" alt="new" width="28">`;
-            
-            // Prepend new entry
-            guestList.insertBefore(newEntry, guestList.firstChild);
-            
-            // Clear form
-            guestForm.reset();
-            alert("THANK YOU FOR SIGNING MY GUESTBOOK!!!");
+        // Close when a link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
         });
     }
 
-    // --- 3. Auto-play Audio Fallback ---
-    // Browsers block autoplay audio until a user click occurs
-    const audio = document.getElementById('bg-sound');
-    if (audio) {
-        document.body.addEventListener('click', () => {
-            if (audio.paused) {
-                audio.play().catch(e => console.log("Audio play blocked: " + e));
-            }
-        }, { once: true });
+    // --- 2. Menu Item Filtering ---
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const menuCards = document.querySelectorAll('.menu-card');
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const category = btn.getAttribute('data-category');
+
+            menuCards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    });
+
+    // --- 3. Flat Booking Form Handler ---
+    const bookingForm = document.getElementById('flat-booking-form');
+    const feedback = document.getElementById('booking-feedback');
+
+    if (bookingForm && feedback) {
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const submitBtn = bookingForm.querySelector('button[type="submit"]');
+            const origText = submitBtn.innerText;
+            
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Confirming...';
+
+            const name = document.getElementById('book-name').value;
+            const date = document.getElementById('book-date').value;
+            const time = document.getElementById('book-time').value;
+
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerText = origText;
+
+                feedback.innerText = `Thanks ${name}. Your table is confirmed for ${date} at ${time}.`;
+                feedback.className = 'booking-feedback success';
+                bookingForm.reset();
+
+                setTimeout(() => {
+                    feedback.style.display = 'none';
+                }, 6000);
+            }, 1000);
+        });
     }
 });

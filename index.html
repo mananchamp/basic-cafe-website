@@ -3,162 +3,214 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>!!! Welcome to MY COFFEE PAGE !!!</title>
-    <meta name="description" content="THE BEST COFFEE ON THE WORLD WIDE WEB!!! SIGN MY GUESTBOOK!!!">
+    <title>Aroma & Co. | Minimalist Specialty Coffee</title>
+    <meta name="description" content="Artisanal coffee and fine bakes. Flat, minimal, and premium.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
-<body background="https://web.archive.org/web/20091027083041im_/http://geocities.com/SiliconValley/Way/1402/bg.gif">
+<body>
 
-    <!-- Background Sound (classic retro feature) -->
-    <audio id="bg-sound" autoplay loop>
-        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
-    </audio>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#home" class="logo">AROMA & CO.</a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Navigation">
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="nav-links" id="nav-links">
+                <a href="#home" class="nav-item">Home</a>
+                <a href="#about" class="nav-item">Story</a>
+                <a href="#menu" class="nav-item">Menu</a>
+                <a href="#booking" class="nav-item">Book</a>
+            </nav>
+        </div>
+    </header>
 
-    <div class="vintage-alert">
-        <marquee scrollamount="12" behavior="alternate">
-            🔥 🔥 !!! WARNING: THIS WEBSITE IS HOT !!! 🔥 🔥 BEST VIEWED IN NETSCAPE NAVIGATOR 4.0 OR INTERNET EXPLORER 5.0 WITH 800x600 RESOLUTION!!! 🔥 🔥
-        </marquee>
-    </div>
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-text-content">
+                    <span class="hero-tag">Specialty Roastery</span>
+                    <h1 class="hero-headline">Simplicity in every cup.</h1>
+                    <p class="hero-subtext">A boutique coffee house dedicated to single-origin beans, flat design, and solid craftsmanship.</p>
+                    <div class="hero-buttons">
+                        <a href="#menu" class="btn btn-dark">View Menu</a>
+                        <a href="#booking" class="btn btn-outline">Reserve Table</a>
+                    </div>
+                </div>
+                <div class="hero-image-box">
+                    <img src="images/cafe_hero.png" alt="Cozy Cafe Setup" class="flat-img">
+                </div>
+            </div>
+        </section>
 
-    <center>
-        <!-- Wordart style Header -->
-        <h1 class="wordart-rainbow">COFFEE PARADISE</h1>
-        
-        <img src="https://web.archive.org/web/20090829213854im_/http://geocities.com/Heartland/Acres/8294/images/coffeecup.gif" alt="Spinning coffee cup" width="120">
-        
-        <p class="blink">*** WELCOME TO THE COFFEE CAVE ***</p>
+        <!-- Values Section -->
+        <section class="values-section">
+            <div class="container grid-3">
+                <div class="value-card">
+                    <div class="value-num">01</div>
+                    <h3 class="value-title">Pure Origin</h3>
+                    <p class="value-desc">Every bean is sourced directly from ethical microlots. No blending, no compromise.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-num">02</div>
+                    <h3 class="value-title">Micro Roasts</h3>
+                    <p class="value-desc">Roasted weekly in micro-batches to highlight the natural fruit and floral profiles.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-num">03</div>
+                    <h3 class="value-title">Clean Brews</h3>
+                    <p class="value-desc">Using precision water ratios and temp controls for clean extraction.</p>
+                </div>
+            </div>
+        </section>
 
-        <!-- Navigation Table -->
-        <table border="5" cellpadding="10" cellspacing="5" bgcolor="#FF00FF" bordercolor="#00FFFF">
-            <tr>
-                <td><a href="#home"><b><font color="#FFFF00" size="+2">HOME</font></b></a></td>
-                <td><a href="#menu"><b><font color="#FFFF00" size="+2">OUR MENU</font></b></a></td>
-                <td><a href="#pics"><b><font color="#FFFF00" size="+2">PICS!!!</font></b></a></td>
-                <td><a href="#guestbook"><b><font color="#FFFF00" size="+2">GUESTBOOK</font></b></a></td>
-            </tr>
-        </table>
-    </center>
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="container grid-2">
+                <div class="about-image-box">
+                    <img src="images/barista.png" alt="Barista pouring milk" class="flat-img">
+                </div>
+                <div class="about-content">
+                    <span class="section-label">Our Philosophy</span>
+                    <h2 class="section-heading">Less clutter, more focus.</h2>
+                    <p class="about-text">We believe the best coffee experiences are stripped of unnecessary noise. No massive syrups, no confusing names. Just well-roasted beans and perfectly textured milk.</p>
+                    <p class="about-text">Our space is built on the same principle: clean lines, solid natural color blocks, and plenty of breathing room for your thoughts.</p>
+                </div>
+            </div>
+        </section>
 
-    <hr size="10" color="red">
+        <!-- Menu Section -->
+        <section id="menu" class="menu-section">
+            <div class="container">
+                <div class="menu-header">
+                    <span class="section-label">Selected Brews</span>
+                    <h2 class="section-heading">The Menu</h2>
+                </div>
 
-    <!-- Main Content -->
-    <center>
-        <table width="80%" border="10" bordercolor="yellow" bgcolor="#000000" cellpadding="20">
-            <tr>
-                <td>
-                    <font color="#00FF00" face="Comic Sans MS">
-                        <h2><u>ABOUT MY COFFEE SHOP</u></h2>
-                        <p>Hello my name is Joe and this is my cafe webpage. I like coffee very much. We have been making coffee since 1999 before the Y2K bug didn't kill us! We roast the beans until they are black. Black coffee is the only real coffee!</p>
-                        
-                        <center>
-                            <img src="https://web.archive.org/web/20091027082352im_/http://geocities.com/TimesSquare/Chamber/9406/undercon.gif" alt="Under Construction" width="300">
-                        </center>
+                <!-- Filters -->
+                <div class="menu-filters">
+                    <button class="filter-btn active" data-category="all">All</button>
+                    <button class="filter-btn" data-category="coffee">Coffee</button>
+                    <button class="filter-btn" data-category="tea">Tea</button>
+                    <button class="filter-btn" data-category="bakes">Bakes</button>
+                </div>
 
-                        <p>We are currently updating this website everyday. Please bookmark this page (Ctrl+D) and come back later to see new graphics!!!</p>
-                    </font>
-                </td>
-            </tr>
-        </table>
-    </center>
+                <!-- Grid -->
+                <div class="menu-grid">
+                    <!-- Coffee -->
+                    <div class="menu-card" data-category="coffee">
+                        <div class="menu-card-top">
+                            <h4 class="menu-item-name">Single Origin Pour Over</h4>
+                            <span class="menu-item-price">$5.00</span>
+                        </div>
+                        <p class="menu-item-desc">Hand-poured seasonal single origin. Clean, bright, fruit-forward.</p>
+                    </div>
 
-    <br><br>
+                    <div class="menu-card" data-category="coffee">
+                        <div class="menu-card-top">
+                            <h4 class="menu-item-name">Flat White</h4>
+                            <span class="menu-item-price">$4.25</span>
+                        </div>
+                        <p class="menu-item-desc">Double espresso, thin layer of velvety microfoam.</p>
+                    </div>
 
-    <!-- Menu Section -->
-    <center>
-        <h2 id="menu"><font color="#FF0000" size="+4" face="Impact">$$$ COFFEE MENU $$$</font></h2>
-        <table border="4" cellpadding="15" bgcolor="#FFFF00" bordercolor="#FF00FF">
-            <tr bgcolor="#0000FF">
-                <th><font color="#FFFFFF">ITEM</font></th>
-                <th><font color="#FFFFFF">PRICE</font></th>
-                <th><font color="#FFFFFF">DESCRIPTION</font></th>
-            </tr>
-            <tr>
-                <td><b><font color="#FF0000" size="+1">Super Black Coffee</font></b></td>
-                <td><b>$1.00</b></td>
-                <td>Just hot water and coffee beans. VERY STRONG!!! Will keep you awake for 48 hours.</td>
-            </tr>
-            <tr>
-                <td><b><font color="#0000FF" size="+1">Sweet Milky Coffee</font></b></td>
-                <td><b>$1.50</b></td>
-                <td>For people who don't like real coffee. Contains 5 spoons of sugar.</td>
-            </tr>
-            <tr>
-                <td><b><font color="#00FF00" size="+1">Yesterday's Donut</font></b></td>
-                <td><b>$0.50</b></td>
-                <td>A bit hard but tastes good if you dip it in your coffee!</td>
-            </tr>
-        </table>
-    </center>
+                    <div class="menu-card" data-category="coffee">
+                        <div class="menu-card-top">
+                            <h4 class="menu-item-name">Cardamom Latte</h4>
+                            <span class="menu-item-price">$5.50</span>
+                        </div>
+                        <p class="menu-item-desc">Espresso, organic oat milk, freshly crushed cardamom pods.</p>
+                    </div>
 
-    <br><br>
+                    <!-- Tea -->
+                    <div class="menu-card" data-category="tea">
+                        <div class="menu-card-top">
+                            <h4 class="menu-item-name">Ceremonial Matcha</h4>
+                            <span class="menu-item-price">$6.00</span>
+                        </div>
+                        <p class="menu-item-desc">Stone-ground Uji matcha whisked with filtered water or milk.</p>
+                    </div>
 
-    <!-- Pics Section -->
-    <center>
-        <h2 id="pics"><font color="#00FFFF" size="+3" face="Comic Sans MS">~~~ COOL PICS ~~~</font></h2>
-        <table border="0" cellpadding="10">
-            <tr>
-                <td><img src="images/cafe_hero.png" width="250" style="border: 5px dashed red;"></td>
-                <td><img src="images/barista.png" width="250" style="border: 5px double green;"></td>
-            </tr>
-        </table>
-    </center>
+                    <div class="menu-card" data-category="tea">
+                        <div class="menu-card-top">
+                            <h4 class="menu-item-name">Cold Brew Hibiscus</h4>
+                            <span class="menu-item-price">$4.50</span>
+                        </div>
+                        <p class="menu-item-desc">Steeped organic hibiscus flower, orange peel, light honey.</p>
+                    </div>
 
-    <br><br>
+                    <!-- Bakes -->
+                    <div class="menu-card" data-category="bakes">
+                        <div class="menu-card-top">
+                            <h4 class="menu-item-name">Butter Croissant</h4>
+                            <span class="menu-item-price">$4.50</span>
+                        </div>
+                        <p class="menu-item-desc">Flaky laminated French butter pastry baked fresh daily.</p>
+                    </div>
 
-    <!-- Guestbook Section -->
-    <center>
-        <table width="60%" border="5" bgcolor="#FFFFFF" bordercolor="#FF9900" cellpadding="15" id="guestbook">
-            <tr>
-                <td>
-                    <center>
-                        <h2><font color="#FF00FF" face="Comic Sans MS">✍️ SIGN MY GUESTBOOK ✍️</font></h2>
-                        <p><font color="#000000">Leave a cool message for me!</font></p>
-                        <form id="bad-guestbook-form">
-                            <font color="#000000">
-                                <b>Your Name:</b> <input type="text" id="gb-name" required style="border: 3px solid #000; background: yellow; color: red;"><br><br>
-                                <b>Your Cool Message:</b><br>
-                                <textarea id="gb-msg" rows="4" cols="30" required style="border: 3px solid #000; background: cyan; color: black;"></textarea><br><br>
-                                <button type="submit" style="font-size: 20px; background: red; color: white; border: 5px outset yellow; cursor: pointer; padding: 10px;">!!! SEND MESSAGE NOW !!!</button>
-                            </font>
-                        </form>
-                        <div id="gb-messages" style="margin-top: 20px; text-align: left; background: #EEE; padding: 10px; border: 2px inset #000;">
-                            <b>Recent Entries:</b>
-                            <div id="gb-list">
-                                <p><i>CoolGuy99:</i> "This site is awesome!!! I love the rotating coffee cup graphic! 5 stars!"</p>
+                    <div class="menu-card" data-category="bakes">
+                        <div class="menu-card-top">
+                            <h4 class="menu-item-name">Sourdough Toast & Jam</h4>
+                            <span class="menu-item-price">$6.50</span>
+                        </div>
+                        <p class="menu-item-desc">Thick slice of organic house sourdough, whipped butter, berry jam.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Section -->
+        <section id="booking" class="booking-section">
+            <div class="container booking-container">
+                <div class="booking-info">
+                    <span class="section-label">Reservations</span>
+                    <h2 class="section-heading">Join us at the counter.</h2>
+                    <p class="booking-sub">Reserve a quiet spot for coffee dates, reading, or focus sessions.</p>
+                    <div class="contact-details">
+                        <p><strong>Address:</strong> 124 Brewmaster Blvd, Coffee Town</p>
+                        <p><strong>Hours:</strong> Mon - Sun | 8:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+                
+                <div class="booking-form-box">
+                    <form id="flat-booking-form">
+                        <div class="input-group">
+                            <label for="book-name">Name</label>
+                            <input type="text" id="book-name" required placeholder="John Doe">
+                        </div>
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="book-date">Date</label>
+                                <input type="date" id="book-date" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="book-time">Time</label>
+                                <input type="time" id="book-time" required>
                             </div>
                         </div>
-                    </center>
-                </td>
-            </tr>
-        </table>
-    </center>
-
-    <br><br>
+                        <button type="submit" class="btn btn-dark btn-block">Confirm Reservation</button>
+                        <div id="booking-feedback" class="booking-feedback"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <hr size="5" color="blue">
-    <center>
-        <font color="#FFFF00" size="+1">
-            <p>This page is hosted on the World Wide Web.</p>
-            <p>Made with notepad by Joe the Coffee Fanatic.</p>
-            <br>
-            <!-- Visitor Counter -->
-            <table border="3" cellpadding="5" bgcolor="#000000">
-                <tr>
-                    <td>
-                        <font color="#33FF33" face="Courier New" size="+2">
-                            YOU ARE VISITOR NUMBER: <span id="hit-counter">000042</span>
-                        </font>
-                    </td>
-                </tr>
-            </table>
-            <br>
-            <img src="https://web.archive.org/web/20090830050443im_/http://geocities.com/Hollywood/Hills/1879/ie_logo.gif" alt="IE logo" width="88">
-            <img src="https://web.archive.org/web/20091027050300im_/http://geocities.com/Yosemite/2495/netscape.gif" alt="Netscape logo" width="88">
-        </font>
-    </center>
+    <footer class="footer">
+        <div class="container footer-content">
+            <p class="footer-logo">AROMA & CO.</p>
+            <p class="footer-copyright">&copy; 2026 Aroma & Co. All rights reserved.</p>
+        </div>
+    </footer>
 
     <script src="app.js"></script>
 </body>
